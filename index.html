@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-IN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OrderProfit · Profit calculator</title>
+  <link rel="stylesheet" href="css/style.css">
+  <script defer src="js/profit.js"></script>
+  <script defer src="js/app.js"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#6445dc"/><path d="M9 25v-6m8 6V14m8 11V9" stroke="white" stroke-width="4" stroke-linecap="round"/></svg>OrderProfit</div>
+  <div class="actions">
+    <button id="reset"><svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg>Reset</button>
+    <button id="export"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export CSV</button>
+  </div>
+</div></header>
+<main class="wrap">
+  <div class="intro"><h1>Profit calculator</h1><span id="state">Live estimate</span></div>
+  <div class="layout">
+    <form class="card" id="inputs" novalidate>
+      <div class="heading"><h2>Order details</h2><span>INR (₹)</span></div>
+      <div class="modes" role="group" aria-label="Enter orders by">
+        <button type="button" id="countsMode">Order counts</button>
+        <button type="button" id="ratesMode">Percentages</button>
+      </div>
+      <p id="guide"></p>
+      <div id="volume" class="fields"></div>
+      <p id="error" role="alert"></p>
+      <h2 id="rateTitle">Order rates</h2><div id="rates" class="fields"></div>
+      <h2>Settlement and costs</h2><div id="prices" class="fields"></div>
+      <details><summary>How the estimate works</summary>
+        <p>Cancelled orders have no cost. Each shipped order uses one package and one ad budget, including returns to origin (RTO).</p>
+        <p>Only sales the customer keeps earn a settlement. Each customer return incurs the return charge. Lost units cost the full product price. All RTO units and remaining returns can be sold again.</p>
+        <p>Each stage rounds to the nearest whole order. One order represents one unit. Margin equals profit divided by settlement revenue. Profit per order includes all orders, even cancellations. Profit per sale uses only kept sales.</p>
+      </details>
+    </form>
+    <section id="results" aria-label="Profit estimate">
+      <div class="hero">
+        <div class="pattern" aria-hidden="true"></div>
+        <div id="profitLabel">Estimated profit</div>
+        <div class="amount" aria-live="polite"><strong id="profit"></strong><span id="margin"></span></div>
+        <div class="metrics"><div>Bank settlement<b id="revenue"></b></div><div>Total expenses<b id="expenses"></b></div><div>Profit per sale<b id="perSale"></b></div><div>Profit per order<b id="perOrder"></b></div></div>
+      </div>
+      <div class="card">
+        <div class="heading"><h2>Order breakdown</h2><span id="total"></span></div>
+        <div id="stack"></div><div id="legend"></div>
+        <p id="flow"></p>
+      </div>
+      <div class="card">
+        <div class="heading"><h2>Expense breakdown</h2><span id="loss"></span></div>
+        <table><thead><tr><th>Expense</th><th>Units × cost</th><th>Amount</th></tr></thead>
+        <tbody id="items"></tbody><tfoot><tr><th colspan="2">Total expenses</th><td id="sum"></td></tr></tfoot></table>
+        <p id="rtoNote"></p>
+      </div>
+    </section>
+  </div>
+</main>
+</body>
+</html>
